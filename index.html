@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>الإبلاغ عن تحرش</title>
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        direction: rtl;
+        background: #f5f5f5;
+    }
+    .box {
+        background: white;
+        padding: 20px;
+        margin: 50px auto;
+        width: 300px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #ccc;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    .police {
+        background: red;
+        color: white;
+    }
+    .send {
+        background: green;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>الإبلاغ عن حالة تحرش</h2>
+
+    <!-- رقم الموبايل في الأول -->
+    <input type="text" id="phone" placeholder="رقم الموبايل لإرسال البلاغ">
+
+    <input type="text" id="type" placeholder="نوع الحادث">
+    <input type="text" id="location" placeholder="المكان">
+    <input type="time" id="time">
+
+    <button class="police" onclick="callPolice()">اتصل بالشرطة</button>
+    <button class="send" onclick="sendMessage()">إرسال البلاغ</button>
+</div>
+
+<script>
+function callPolice() {
+    window.location.href = "tel:122";
+}
+
+function sendMessage() {
+    var phone = document.getElementById("phone").value;
+    var type = document.getElementById("type").value;
+    var location = document.getElementById("location").value;
+    var time = document.getElementById("time").value;
+
+    if(phone === "") {
+        alert("من فضلك ادخل رقم الموبايل");
+        return;
+    }
+
+    var message = "بلاغ تحرش:\n"
+        + "النوع: " + type + "\n"
+        + "المكان: " + location + "\n"
+        + "الوقت: " + time;
+
+    window.location.href = "sms:" + phone + "?body=" + encodeURIComponent(message);
+}
+</script>
+
+</body>
+</html>
